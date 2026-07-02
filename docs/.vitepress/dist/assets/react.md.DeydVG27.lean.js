@@ -1,0 +1,1 @@
+import{_ as i,o as a,c as n,a0 as t}from"./chunks/framework.BMjvGqEs.js";const g=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"react.md","filePath":"react.md"}'),h={name:"react.md"};function l(k,s,p,e,E,r){return a(),n("div",null,[...s[0]||(s[0]=[t("",4)])])}const y=i(h,[["render",l]]);export{g as __pageData,y as default};

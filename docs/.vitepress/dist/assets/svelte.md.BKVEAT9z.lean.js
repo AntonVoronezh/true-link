@@ -1,0 +1,1 @@
+import{_ as i,o as a,c as t,a0 as n}from"./chunks/framework.BMjvGqEs.js";const g=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"svelte.md","filePath":"svelte.md"}'),l={name:"svelte.md"};function h(k,s,p,e,E,r){return a(),t("div",null,[...s[0]||(s[0]=[n("",4)])])}const y=i(l,[["render",h]]);export{g as __pageData,y as default};

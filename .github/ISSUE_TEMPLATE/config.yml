@@ -1,0 +1,17 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: {DOCS_URL}
+    about: Read the docs before opening an issue.
+
+  - name: FAQ
+    url: {DOCS_URL}/faq
+    about: Common questions and answers.
+
+  - name: Smoke test
+    url: {DOCS_URL}/smoke-test
+    about: Quick sanity checks and examples.
+
+  - name: GitHub Discussions
+    url: {REPO_URL}/discussions
+    about: Ask questions and share ideas.

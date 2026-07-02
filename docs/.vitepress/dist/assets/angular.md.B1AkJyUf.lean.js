@@ -1,0 +1,1 @@
+import{_ as i,o as a,c as n,a0 as t}from"./chunks/framework.BMjvGqEs.js";const o=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"angular.md","filePath":"angular.md"}'),l={name:"angular.md"};function p(e,s,h,k,r,d){return a(),n("div",null,[...s[0]||(s[0]=[t("",4)])])}const g=i(l,[["render",p]]);export{o as __pageData,g as default};

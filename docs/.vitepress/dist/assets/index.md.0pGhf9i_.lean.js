@@ -1,0 +1,1 @@
+import{_ as a,o as t,c as l,a0 as i}from"./chunks/framework.BMjvGqEs.js";const u=JSON.parse('{"title":"TrueLink","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),r={name:"index.md"};function n(o,e,h,s,d,c){return t(),l("div",null,[...e[0]||(e[0]=[i("",6)])])}const m=a(r,[["render",n]]);export{u as __pageData,m as default};

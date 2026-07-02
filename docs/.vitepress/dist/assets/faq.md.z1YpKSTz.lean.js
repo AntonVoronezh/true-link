@@ -1,0 +1,1 @@
+import{_ as t,o as r,c as a,a0 as o}from"./chunks/framework.BMjvGqEs.js";const c=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"faq.md","filePath":"faq.md"}'),s={name:"faq.md"};function i(n,e,l,p,d,u){return r(),a("div",null,[...e[0]||(e[0]=[o("",17)])])}const m=t(s,[["render",i]]);export{c as __pageData,m as default};
