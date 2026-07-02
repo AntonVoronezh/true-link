@@ -60,4 +60,4 @@ Open the URL and observe:
 - Go offline (network disconnect) → `strength` becomes `"offline"`
 - Go online → strength returns to `"strong"` or `"weak"`
 
-If this library helps, you can [support development]({FUNDING_URL_1}).
+If this library helps, you can [support development](https://boosty.to/antonvoronezh/donate).

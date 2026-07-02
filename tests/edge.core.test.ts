@@ -2,6 +2,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createTrueLinkStore } from '../src';
+import { trueLink } from '../src/svelte';
 
 function expectFiniteNonNegative(n: unknown) {
     expect(typeof n).toBe('number');
@@ -124,6 +125,100 @@ describe('true-link edge cases', () => {
         expect(s).toBeDefined();
 
         store.destroy();
+    });
+
+    it('destroy aborts in-flight ping', async () => {
+        (global as any).navigator = { onLine: true };
+        (global as any).window = {
+            location: { protocol: 'https:', host: 'example.com' },
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        };
+
+        let signal: AbortSignal | undefined;
+        vi.stubGlobal('fetch', (_url: string, init?: RequestInit) => {
+            signal = init?.signal as AbortSignal | undefined;
+            return new Promise(() => undefined);
+        });
+
+        const store = createTrueLinkStore({ pingIntervalMs: 60000, jitterMs: 0 });
+        store.subscribe(() => {});
+
+        await vi.advanceTimersByTimeAsync(1);
+
+        expect(signal).toBeDefined();
+        expect(signal?.aborted).toBe(false);
+
+        store.destroy();
+
+        expect(signal?.aborted).toBe(true);
+    });
+
+    it('offline aborts in-flight ping', async () => {
+        (global as any).navigator = { onLine: true };
+        (global as any).window = {
+            location: { protocol: 'https:', host: 'example.com' },
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        };
+
+        let signal: AbortSignal | undefined;
+        vi.stubGlobal('fetch', (_url: string, init?: RequestInit) => {
+            signal = init?.signal as AbortSignal | undefined;
+            return new Promise(() => undefined);
+        });
+
+        const store = createTrueLinkStore({ pingIntervalMs: 60000, jitterMs: 0 });
+        store.subscribe(() => {});
+
+        await vi.advanceTimersByTimeAsync(1);
+
+        const offlineHandler = (window.addEventListener as any).mock.calls.find(
+            (c: any[]) => c[0] === 'offline'
+        )?.[1];
+
+        expect(signal).toBeDefined();
+        expect(offlineHandler).toBeDefined();
+
+        offlineHandler();
+
+        expect(signal?.aborted).toBe(true);
+        expect(store.getSnapshot().strength).toBe('offline');
+
+        store.destroy();
+    });
+
+    it('svelte store keeps remaining subscribers alive', async () => {
+        (global as any).navigator = { onLine: true };
+        (global as any).window = {
+            location: { protocol: 'https:', host: 'example.com' },
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        };
+        vi.stubGlobal('fetch', () => Promise.resolve({ ok: true, status: 200 }));
+
+        const store = trueLink({ pingIntervalMs: 60000, jitterMs: 0 });
+        const first = vi.fn();
+        const second = vi.fn();
+
+        const unsubFirst = store.subscribe(first);
+        store.subscribe(second);
+
+        await vi.advanceTimersByTimeAsync(100);
+
+        unsubFirst();
+
+        const secondCallsBeforeOffline = second.mock.calls.length;
+        const offlineHandler = (window.addEventListener as any).mock.calls.find(
+            (c: any[]) => c[0] === 'offline'
+        )?.[1];
+
+        expect(offlineHandler).toBeDefined();
+
+        offlineHandler();
+
+        expect(second.mock.calls.length).toBeGreaterThan(secondCallsBeforeOffline);
+        expect(second.mock.calls.at(-1)?.[0]?.strength).toBe('offline');
     });
 
     it('snapshot has valid structure', async () => {

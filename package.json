@@ -1,28 +1,28 @@
 {
   "name": "true-link",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tiny zero-config network truth detector. Detects real connectivity over navigator.onLine via fetch ping with timeout. Catches lie-fi, classifies connection strength.",
   "author": {
-    "name": "{AUTHOR_NAME}",
-    "email": "{AUTHOR_EMAIL}",
-    "url": "{AUTHOR_URL}"
+    "name": "AntonVoronezh",
+    "email": "anton.voronezh.1990@gmail.com",
+    "url": "https://github.com/AntonVoronezh"
   },
   "repository": {
     "type": "git",
-    "url": "git+{REPO_URL}.git"
+    "url": "git+https://github.com/AntonVoronezh/true-link.git"
   },
   "bugs": {
-    "url": "{REPO_URL}/issues"
+    "url": "https://github.com/AntonVoronezh/true-link/issues"
   },
-  "homepage": "{REPO_URL}#readme",
+  "homepage": "https://github.com/AntonVoronezh/true-link#readme",
   "funding": [
     {
       "type": "boosty",
-      "url": "{FUNDING_URL_1}"
+      "url": "https://boosty.to/antonvoronezh/donate"
     },
     {
       "type": "crypto",
-      "url": "{FUNDING_URL_2}"
+      "url": "https://t.me/AntonVoronezhh/4"
     }
   ],
   "files": [
@@ -33,6 +33,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "npm run clean && npm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

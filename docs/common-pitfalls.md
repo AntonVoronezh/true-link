@@ -143,4 +143,4 @@ Initial value may be `null` (SSR) and the first real snapshot arrives after the 
 4. Don't assume directives/actions will react to updated options/onChange unless explicitly implemented.
 
 
-If this library helps, you can [support development]({FUNDING_URL_1}).
+If this library helps, you can [support development](https://boosty.to/antonvoronezh/donate).

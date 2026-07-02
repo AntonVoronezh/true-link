@@ -20,7 +20,7 @@ npm i true-link
 2. TypeScript: supported (types are included)
 3. Runtime: browser-first (uses `fetch` + `AbortController`)
 
-> Tip: If you target older browsers, ensure `fetch` and `AbortSignal.timeout()` are available (or polyfilled).
+> Tip: If you target older browsers, ensure `fetch` and `AbortController` are available (or polyfilled).
 
 ## What this package exports
 
@@ -93,7 +93,7 @@ This is normal. `true-link` measures latency. If the ping takes longer than `wea
 
 ## Links
 - npm: https://www.npmjs.com/package/true-link
-- GitHub: {REPO_URL}
+- GitHub: https://github.com/AntonVoronezh/true-link
 - [FAQ](./faq)
 - [Smoke test](./smoke-test)
 - [Funding](./funding)

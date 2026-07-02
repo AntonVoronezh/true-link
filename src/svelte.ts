@@ -3,14 +3,26 @@ import { createTrueLinkStore } from './core/engine.js';
 
 export const trueLink = (options?: TrueLinkOptions) => {
     const store = createTrueLinkStore(options);
+    let subscribers = 0;
 
     return {
         subscribe(run: (v: TrueLinkSnapshot | null) => void) {
             run(store.getServerSnapshot());
+            subscribers += 1;
             const unsub = store.subscribe(() => run(store.getSnapshot()));
+
+            let closed = false;
+
             return () => {
+                if (closed) return;
+                closed = true;
+
                 unsub();
-                store.destroy();
+                subscribers -= 1;
+
+                if (subscribers === 0) {
+                    store.destroy();
+                }
             };
         },
     };

@@ -9,7 +9,7 @@ export default defineConfig({
     themeConfig: {
         nav: [
             { text: 'Docs', link: '/' },
-            { text: 'GitHub', link: '{REPO_URL}' },
+            { text: 'GitHub', link: 'https://github.com/AntonVoronezh/true-link' },
             { text: 'npm', link: 'https://www.npmjs.com/package/true-link' }
         ],
         sidebar: [

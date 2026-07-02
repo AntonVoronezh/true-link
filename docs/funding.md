@@ -5,12 +5,12 @@ If `true-link` saves you time (or a few nerves), you can support development her
 ## Boosty
 Boosty is the simplest way to donate with regular payment methods.
 
-- Donate: {FUNDING_URL_1}
+- Donate: https://boosty.to/antonvoronezh/donate
 
 ## Crypto
 If you prefer crypto, use this link (it contains the current wallet details).
 
-- Donate: {FUNDING_URL_2}
+- Donate: https://t.me/AntonVoronezhh/4
 
 ## Notes
 - Donations help cover time for maintenance, bug fixes, and new features.

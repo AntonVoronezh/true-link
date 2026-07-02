@@ -12,8 +12,8 @@ import { TrueLinkDirective } from "true-link/angular";
     standalone: true,
     imports: [CommonModule, TrueLinkDirective],
     template: `
-    <div trueLink #tl="trueLink" style="padding:12px;border:1px solid #ddd;">
-      <ng-container *ngIf="tl.tl()() as v">
+    <div [trueLink]="{ pingUrl: '/health' }" #tl="trueLink" style="padding:12px;border:1px solid #ddd;">
+      <ng-container *ngIf="tl.snap()() as v">
         <div>Online: {{ v.isOnline }}</div>
         <div>Strength: {{ v.strength }}</div>
         <div>Latency: {{ v.latency ?? 'n/a' }}ms</div>
@@ -25,4 +25,4 @@ export class NetworkStatusComponent {}
 
 ```
 
-If this library helps, you can [support development]({FUNDING_URL_1}).
+If this library helps, you can [support development](https://boosty.to/antonvoronezh/donate).

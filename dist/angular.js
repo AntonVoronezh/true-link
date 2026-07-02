@@ -8,13 +8,13 @@ import { Directive, DestroyRef, inject, input, signal } from '@angular/core';
 import { createTrueLinkStore } from './core/engine.js';
 let TrueLinkDirective = class TrueLinkDirective {
     destroyRef = inject(DestroyRef);
-    tlOptions = input(undefined);
+    options = input(undefined, { alias: 'trueLink' });
     _snap = signal(null);
     snap() {
         return this._snap.asReadonly();
     }
-    constructor() {
-        const store = createTrueLinkStore(this.tlOptions());
+    ngOnInit() {
+        const store = createTrueLinkStore(this.options());
         this._snap.set(store.getServerSnapshot());
         const unsub = store.subscribe(() => {
             this._snap.set(store.getSnapshot());

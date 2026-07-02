@@ -4,10 +4,10 @@
 
 [![npm version](https://img.shields.io/npm/v/true-link.svg?style=flat-square)](https://www.npmjs.com/package/true-link)
 [![npm downloads](https://img.shields.io/npm/dm/true-link.svg?style=flat-square)](https://www.npmjs.com/package/true-link)
-[![license](https://img.shields.io/npm/l/true-link.svg?style=flat-square)](https://github.com/{REPO_PATH}/blob/main/LICENSE)
-[![tests](https://img.shields.io/github/actions/workflow/status/{REPO_PATH}/ci.yml?branch=main&style=flat-square&label=tests)](https://github.com/{REPO_PATH}/actions/workflows/ci.yml)
-[![Boosty](https://img.shields.io/badge/Support-Boosty-orange?style=flat-square&logo=boosty)]({FUNDING_URL_1})
-[![Crypto](https://img.shields.io/badge/Donate-Crypto-2CA5E0?style=flat-square&logo=telegram&logoColor=white)]({FUNDING_URL_2})
+[![license](https://img.shields.io/npm/l/true-link.svg?style=flat-square)](https://github.com/AntonVoronezh/true-link/blob/main/LICENSE)
+[![tests](https://img.shields.io/github/actions/workflow/status/AntonVoronezh/true-link/ci.yml?branch=main&style=flat-square&label=tests)](https://github.com/AntonVoronezh/true-link/actions/workflows/ci.yml)
+[![Boosty](https://img.shields.io/badge/Support-Boosty-orange?style=flat-square&logo=boosty)](https://boosty.to/antonvoronezh/donate)
+[![Crypto](https://img.shields.io/badge/Donate-Crypto-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/AntonVoronezhh/4)
 
 `navigator.onLine` lies in 30% of cases on mobile. true-link uses fetch-ping with timeout to detect real connectivity, classifies as `strong | weak | offline`, and catches lie-fi before your users notice.
 
@@ -110,23 +110,23 @@ Framework adapters:
 - **Solid:** `createTrueLink` from `true-link/solid`
 - **Angular:** `TrueLinkDirective` from `true-link/angular`
 
-Full types and signatures: see `dist/*.d.ts` (or TypeScript IntelliSense).
+Full types and signatures: see TypeScript IntelliSense or published `dist/*.d.ts` files.
 
-Adapter Docs: [React](./docs/react) • [Vue](./docs/vue) • [Svelte](./docs/svelte) • [Solid](./docs/solid) • [Angular](./docs/angular)
+Adapter Docs: [React](https://antonvoronezh.github.io/true-link/react) • [Vue](https://antonvoronezh.github.io/true-link/vue) • [Svelte](https://antonvoronezh.github.io/true-link/svelte) • [Solid](https://antonvoronezh.github.io/true-link/solid) • [Angular](https://antonvoronezh.github.io/true-link/angular)
 
 ### Links
 
-[FAQ](./docs/faq) • [Common pitfalls](./docs/common-pitfalls) • [Smoke test](./docs/smoke-test) • [Versioning policy](./SEMVER_POLICY.md)
+[FAQ](https://antonvoronezh.github.io/true-link/faq) • [Common pitfalls](https://antonvoronezh.github.io/true-link/common-pitfalls) • [Smoke test](https://antonvoronezh.github.io/true-link/smoke-test) • [Versioning policy](https://github.com/AntonVoronezh/true-link/blob/main/SEMVER_POLICY.md)
 
 ## Support the project
 
 If this library saved you time, please consider supporting the development:
 
-1. **Fiat (Cards/PayPal):** via **[Boosty]({FUNDING_URL_1})** (one-time or monthly).
-2. **Crypto (USDT/BTC/ETH):** view wallet addresses on **[Telegram]({FUNDING_URL_2})**.
+1. **Fiat (Cards/PayPal):** via **[Boosty](https://boosty.to/antonvoronezh/donate)** (one-time or monthly).
+2. **Crypto (USDT/BTC/ETH):** view wallet addresses on **[Telegram](https://t.me/AntonVoronezhh/4)**.
 
-[![Support on Boosty](https://img.shields.io/badge/Support_on-Boosty-orange?style=for-the-badge&logo=boosty)]({FUNDING_URL_1})
-[![Crypto via Telegram](https://img.shields.io/badge/Crypto_via-Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)]({FUNDING_URL_2})
+[![Support on Boosty](https://img.shields.io/badge/Support_on-Boosty-orange?style=for-the-badge&logo=boosty)](https://boosty.to/antonvoronezh/donate)
+[![Crypto via Telegram](https://img.shields.io/badge/Crypto_via-Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/AntonVoronezhh/4)
 
 ## License
 

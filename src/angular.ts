@@ -1,4 +1,4 @@
-import { Directive, DestroyRef, inject, input, signal, type Signal } from '@angular/core';
+import { Directive, DestroyRef, inject, input, signal, type OnInit, type Signal } from '@angular/core';
 import type { TrueLinkOptions, TrueLinkSnapshot } from './core/types.js';
 import { createTrueLinkStore } from './core/engine.js';
 
@@ -7,10 +7,10 @@ import { createTrueLinkStore } from './core/engine.js';
     standalone: true,
     exportAs: 'trueLink',
 })
-export class TrueLinkDirective {
+export class TrueLinkDirective implements OnInit {
     private readonly destroyRef = inject(DestroyRef);
 
-    readonly tlOptions = input<TrueLinkOptions | undefined>(undefined);
+    readonly options = input<TrueLinkOptions | undefined>(undefined, { alias: 'trueLink' });
 
     private readonly _snap = signal<TrueLinkSnapshot | null>(null);
 
@@ -18,8 +18,8 @@ export class TrueLinkDirective {
         return this._snap.asReadonly();
     }
 
-    constructor() {
-        const store = createTrueLinkStore(this.tlOptions());
+    ngOnInit(): void {
+        const store = createTrueLinkStore(this.options());
 
         this._snap.set(store.getServerSnapshot());
 

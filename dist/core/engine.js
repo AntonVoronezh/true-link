@@ -49,6 +49,7 @@ export const createTrueLinkStore = (options) => {
     let destroyed = false;
     let pingIntervalId = null;
     let abortController = null;
+    let pingTimeoutId = null;
     let debounceTimer = null;
     let jitterTimeout = null;
     const emit = () => {
@@ -81,14 +82,16 @@ export const createTrueLinkStore = (options) => {
         snapshot = { ...snapshot, isChecking: true, ts: now() };
         emit();
         abortController = new AbortController();
-        const signal = AbortSignal.timeout(timeoutMs);
+        pingTimeoutId = setTimeout(() => {
+            abortController?.abort();
+        }, timeoutMs);
         const startTime = now();
         try {
             await fetch(url, {
                 method: 'GET',
                 cache: 'no-store',
                 mode: 'no-cors',
-                signal,
+                signal: abortController.signal,
             });
             const latency = now() - startTime;
             const strength = latency < opt.weakLatencyMs ? 'strong' : 'weak';
@@ -108,6 +111,10 @@ export const createTrueLinkStore = (options) => {
             });
         }
         finally {
+            if (pingTimeoutId !== null) {
+                clearTimeout(pingTimeoutId);
+                pingTimeoutId = null;
+            }
             abortController = null;
         }
     };
@@ -138,6 +145,10 @@ export const createTrueLinkStore = (options) => {
         if (abortController !== null) {
             abortController.abort();
             abortController = null;
+        }
+        if (pingTimeoutId !== null) {
+            clearTimeout(pingTimeoutId);
+            pingTimeoutId = null;
         }
         setSnapshot({
             isOnline: false,
@@ -173,6 +184,10 @@ export const createTrueLinkStore = (options) => {
         if (debounceTimer !== null) {
             clearTimeout(debounceTimer);
             debounceTimer = null;
+        }
+        if (pingTimeoutId !== null) {
+            clearTimeout(pingTimeoutId);
+            pingTimeoutId = null;
         }
         window.removeEventListener('online', onOnline);
         window.removeEventListener('offline', onOffline);

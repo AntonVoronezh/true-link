@@ -37,4 +37,4 @@ Practical guidance:
 - If your package manager warns about missing peers, install the required framework package(s) in your app.
 - If you only use the vanilla/core API, you shouldn't need to install framework peers.
 
-If this library helps, you can [support development]({FUNDING_URL_1}).
+If this library helps, you can [support development](https://boosty.to/antonvoronezh/donate).

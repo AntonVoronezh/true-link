@@ -1,8 +1,8 @@
-import { type Signal } from '@angular/core';
+import { type OnInit, type Signal } from '@angular/core';
 import type { TrueLinkSnapshot } from './core/types.js';
-export declare class TrueLinkDirective {
+export declare class TrueLinkDirective implements OnInit {
     private readonly destroyRef;
-    readonly tlOptions: import("@angular/core").InputSignal<Readonly<{
+    readonly options: import("@angular/core").InputSignal<Readonly<{
         pingUrl?: string;
         pingTimeoutMs?: number;
         pingIntervalMs?: number;
@@ -12,6 +12,6 @@ export declare class TrueLinkDirective {
     }> | undefined>;
     private readonly _snap;
     snap(): Signal<TrueLinkSnapshot | null>;
-    constructor();
+    ngOnInit(): void;
 }
 //# sourceMappingURL=angular.d.ts.map

@@ -61,6 +61,7 @@ export const createTrueLinkStore = (options?: TrueLinkOptions): TrueLinkStore =>
 
     let pingIntervalId: ReturnType<typeof setInterval> | null = null;
     let abortController: AbortController | null = null;
+    let pingTimeoutId: ReturnType<typeof setTimeout> | null = null;
     let debounceTimer: ReturnType<typeof setTimeout> | null = null;
     let jitterTimeout: ReturnType<typeof setTimeout> | null = null;
 
@@ -95,7 +96,9 @@ export const createTrueLinkStore = (options?: TrueLinkOptions): TrueLinkStore =>
         emit();
 
         abortController = new AbortController();
-        const signal = AbortSignal.timeout(timeoutMs);
+        pingTimeoutId = setTimeout(() => {
+            abortController?.abort();
+        }, timeoutMs);
 
         const startTime = now();
 
@@ -104,7 +107,7 @@ export const createTrueLinkStore = (options?: TrueLinkOptions): TrueLinkStore =>
                 method: 'GET',
                 cache: 'no-store',
                 mode: 'no-cors',
-                signal,
+                signal: abortController.signal,
             });
 
             const latency = now() - startTime;
@@ -126,6 +129,10 @@ export const createTrueLinkStore = (options?: TrueLinkOptions): TrueLinkStore =>
                 isChecking: false,
             });
         } finally {
+            if (pingTimeoutId !== null) {
+                clearTimeout(pingTimeoutId);
+                pingTimeoutId = null;
+            }
             abortController = null;
         }
     };
@@ -161,6 +168,11 @@ export const createTrueLinkStore = (options?: TrueLinkOptions): TrueLinkStore =>
         if (abortController !== null) {
             abortController.abort();
             abortController = null;
+        }
+
+        if (pingTimeoutId !== null) {
+            clearTimeout(pingTimeoutId);
+            pingTimeoutId = null;
         }
 
         setSnapshot({
@@ -204,6 +216,11 @@ export const createTrueLinkStore = (options?: TrueLinkOptions): TrueLinkStore =>
         if (debounceTimer !== null) {
             clearTimeout(debounceTimer);
             debounceTimer = null;
+        }
+
+        if (pingTimeoutId !== null) {
+            clearTimeout(pingTimeoutId);
+            pingTimeoutId = null;
         }
 
         window.removeEventListener('online', onOnline);

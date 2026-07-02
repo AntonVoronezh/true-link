@@ -21,4 +21,4 @@ export function NetworkStatus() {
 
 ```
 
-If this library helps, you can [support development]({FUNDING_URL_1}).
+If this library helps, you can [support development](https://boosty.to/antonvoronezh/donate).
